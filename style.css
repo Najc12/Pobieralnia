@@ -1873,3 +1873,258 @@ body::after {
 .recruitment-card h3{
   font-size:clamp(14px,2vw,28px);
 }
+
+/* =====================================
+   🎄 ŚWIĄTECZNY WYGLĄD CRAFTEA
+===================================== */
+
+/* ŚNIEG */
+
+#christmas-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9990;
+}
+
+
+/* GIRLANDA */
+
+.christmas-garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 9980;
+    pointer-events: none;
+}
+
+.garland-wire {
+    position: absolute;
+    top: 5px;
+    left: -2%;
+    width: 104%;
+    height: 30px;
+
+    border-bottom: 3px solid #174b28;
+    border-radius: 0 0 50% 50%;
+
+    transform: rotate(1deg);
+
+    box-shadow: 0 4px 8px rgba(0,0,0,.4);
+}
+
+
+/* LAMPKI */
+
+.christmas-light {
+    position: absolute;
+    top: 15px;
+
+    width: 12px;
+    height: 17px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    animation: christmasBlink 1.5s infinite alternate;
+}
+
+.christmas-light:nth-of-type(2) { left: 5%; }
+.christmas-light:nth-of-type(3) { left: 12%; }
+.christmas-light:nth-of-type(4) { left: 19%; }
+.christmas-light:nth-of-type(5) { left: 26%; }
+.christmas-light:nth-of-type(6) { left: 33%; }
+.christmas-light:nth-of-type(7) { left: 40%; }
+.christmas-light:nth-of-type(8) { left: 47%; }
+.christmas-light:nth-of-type(9) { left: 54%; }
+.christmas-light:nth-of-type(10) { left: 61%; }
+.christmas-light:nth-of-type(11) { left: 68%; }
+.christmas-light:nth-of-type(12) { left: 75%; }
+.christmas-light:nth-of-type(13) { left: 82%; }
+.christmas-light:nth-of-type(14) { left: 89%; }
+.christmas-light:nth-of-type(15) { left: 96%; }
+
+.christmas-light.red {
+    background: #ff3030;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+.christmas-light.green {
+    background: #00ff70;
+    box-shadow: 0 0 15px #00ff70;
+}
+
+.christmas-light.blue {
+    background: #00c8ff;
+    box-shadow: 0 0 15px #00c8ff;
+}
+
+.christmas-light.yellow {
+    background: #ffe600;
+    box-shadow: 0 0 15px #ffe600;
+}
+
+@keyframes christmasBlink {
+
+    0% {
+        opacity: .35;
+        filter: brightness(.7);
+        transform: scale(.8);
+    }
+
+    100% {
+        opacity: 1;
+        filter: brightness(1.8);
+        transform: scale(1.2);
+    }
+
+}
+
+
+/* DEKORACJE */
+
+.christmas-decorations {
+    position: fixed;
+    inset: 0;
+    z-index: 9970;
+    pointer-events: none;
+}
+
+.christmas-corner {
+    position: absolute;
+    top: 65px;
+    font-size: 45px;
+
+    filter: drop-shadow(0 0 12px rgba(0,255,80,.5));
+
+    animation: christmasFloat 3s ease-in-out infinite;
+}
+
+.christmas-corner.left {
+    left: 18px;
+}
+
+.christmas-corner.right {
+    right: 18px;
+    animation-delay: 1.5s;
+}
+
+@keyframes christmasFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(10px) rotate(5deg);
+    }
+
+}
+
+
+/* ŚWIĄTECZNY NAPIS */
+
+.christmas-badge {
+    position: absolute;
+    top: 65px;
+    right: 25px;
+
+    padding: 9px 16px;
+
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+
+    background: rgba(130,0,0,.85);
+
+    border: 1px solid #ff4444;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 12px rgba(255,0,0,.5),
+        inset 0 0 10px rgba(255,255,255,.08);
+
+    animation: badgeGlow 2s infinite alternate;
+}
+
+@keyframes badgeGlow {
+
+    from {
+        box-shadow: 0 0 8px rgba(255,0,0,.3);
+    }
+
+    to {
+        box-shadow: 0 0 22px rgba(255,0,0,.8);
+    }
+
+}
+
+
+/* ZIMOWA POŚWIATA */
+
+body {
+    background-attachment: fixed;
+}
+
+
+/* ŚWIĄTECZNE DETALE */
+
+.navbar {
+    border-bottom-color: rgba(0,255,100,.4);
+}
+
+footer {
+    border-top: 1px solid rgba(0,255,100,.3);
+}
+
+
+/* TELEFONY */
+
+@media (max-width: 700px) {
+
+    .christmas-corner {
+        font-size: 28px;
+        top: 55px;
+    }
+
+    .christmas-corner.left {
+        left: 5px;
+    }
+
+    .christmas-corner.right {
+        right: 5px;
+    }
+
+    .christmas-badge {
+        top: 105px;
+        right: 10px;
+        font-size: 11px;
+    }
+
+    .christmas-garland {
+        height: 35px;
+    }
+
+    .christmas-light {
+        width: 8px;
+        height: 12px;
+    }
+
+}
+
+
+/* OGRANICZENIE ANIMACJI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .christmas-light,
+    .christmas-corner,
+    .christmas-badge {
+        animation: none;
+    }
+
+}
+
